@@ -10,15 +10,15 @@ export const LivingRagPipeline: React.FC<LivingRagPipelineProps> = ({ isExecutin
   const [isAnimating, setIsAnimating] = useState<boolean>(false);
 
   const steps = [
-    { title: 'Browser HTML', sub: 'User Intent Prompt', icon: '🌐' },
-    { title: 'HTTPS Transit', sub: 'TLS 1.3 Secure', icon: '🔒' },
-    { title: 'FastAPI & Pydantic', sub: 'Schema Validation', icon: '⚡' },
-    { title: '2-Step AI Agent', sub: 'Intent Planner', icon: '🤖' },
-    { title: 'Gemini Embeddings', sub: 'Vector Match', icon: '🧬' },
-    { title: 'SQLite (RLS)', sub: 'WHERE tenant_id = ?', icon: '🗄️' },
-    { title: 'Fail-Closed Gate', sub: 'Confidence Check', icon: '🛡️' },
-    { title: 'Gemini LLM', sub: 'Streaming Synthesis', icon: '✨' },
-    { title: 'Packed JSON', sub: 'UI Response & Charts', icon: '📦' },
+    { title: 'Patient Intake', sub: 'Triage & consent', icon: '🌐' },
+    { title: 'Tenant Context', sub: 'Clinic isolation', icon: '🔒' },
+    { title: 'Protocol Validation', sub: 'Pydantic / Zod', icon: '⚡' },
+    { title: 'Clinical Safety Gate', sub: 'Contraindications', icon: '🛡️' },
+    { title: 'Formulary Lookup', sub: 'Warm cache', icon: '🧬' },
+    { title: 'Prescription Event', sub: 'AWS EventBridge', icon: '📨' },
+    { title: 'Idempotent SQS', sub: 'Retry & DLQ', icon: '🗄️' },
+    { title: 'Lambda Dispatch', sub: 'Pharmacy routing', icon: '✨' },
+    { title: 'Audit & Fulfillment', sub: 'Status tracking', icon: '📦' },
   ];
 
   const runAnimation = () => {
@@ -49,10 +49,10 @@ export const LivingRagPipeline: React.FC<LivingRagPipelineProps> = ({ isExecutin
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
           <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--accent-cyan)' }}>
-            SCROLL SECTION 2 — BEHIND THE SCENES
+            SCROLL SECTION 2 — PRESCRIPTION ROUTING
           </span>
           <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#fff', margin: '0.2rem 0 0 0', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <Activity size={20} color="#22d3ee" /> The Living Behind-the-Scenes RAG Motion Pipeline
+            <Activity size={20} color="#22d3ee" /> The Event-Driven E-Prescribing Pipeline
           </h2>
         </div>
         <button
@@ -66,7 +66,7 @@ export const LivingRagPipeline: React.FC<LivingRagPipelineProps> = ({ isExecutin
       </div>
 
       <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0, lineHeight: 1.5 }}>
-        Watch the cute living JSON character carry <code style={{ color: '#22d3ee', fontFamily: 'monospace' }}>&#123; tenant_id: "agentpress", query &#125;</code> across 9 blazing-fast execution nodes from browser to secure vector SQLite storage and back.
+        Follow a request for <code style={{ color: '#22d3ee', fontFamily: 'monospace' }}>&#123; tenant_id: "bask_telehealth_core", prescription_event &#125;</code> through nine validation, safety, routing, and fulfillment stages.
       </p>
 
       {/* Pipeline Track Grid */}

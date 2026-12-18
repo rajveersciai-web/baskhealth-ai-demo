@@ -17,84 +17,116 @@ def test_health_check():
 
 def test_tenant_query_retrieval():
     response = client.post("/v1/retrieve", json={
-        "tenant_id": "lever_core",
-        "query": "Aryan Blourchian Raytheon OCR provenance"
+        "tenant_id": "bask_telehealth_core",
+        "query": "Multi-Tenant Telehealth & E-Prescribing Architecture SQS"
     })
     assert response.status_code == 200
     data = response.json()
-    assert data["resolved_tenant"] == "lever_core"
+    assert data["resolved_tenant"] == "bask_telehealth_core"
     assert "synthesized_answer" in data
     assert len(data["citations"]) > 0
     assert 0.0 <= data["semantic_score"] <= 1.0
 
-def test_tenant_isolation():
-    # Query for lever_core
-    resp_lever = client.post("/v1/retrieve", json={
-        "tenant_id": "lever_core",
-        "query": "Founder Aryan Blourchian"
-    })
-    assert resp_lever.status_code == 200
-    data_lever = resp_lever.json()
-    for cite in data_lever["citations"]:
-        # Verify citations pertain to lever_core chunks, not optic_kernel physics
-        assert "Deterministic Physics-Aware Constraint Kernel" not in cite["content"]
+def test_bask_tenant_has_six_domain_chunks():
+    chunks = fetch_chunks_for_tenant("bask_telehealth_core")
+    assert len(chunks) == 6
+    assert any("Clinical Contraindication" in chunk["title"] for chunk in chunks)
+    assert any("Pharmacy Network & Formulary" in chunk["title"] for chunk in chunks)
 
-    # Query for optic_kernel
-    resp_optic = client.post("/v1/retrieve", json={
-        "tenant_id": "optic_kernel",
-        "query": "physics constraint propagation kernel"
+def test_tenant_isolation():
+    # Query for bask_telehealth_core
+    resp_bask = client.post("/v1/retrieve", json={
+        "tenant_id": "bask_telehealth_core",
+        "query": "AWS SQS EventBridge prescription routing"
     })
-    assert resp_optic.status_code == 200
-    data_optic = resp_optic.json()
-    assert data_optic["resolved_tenant"] == "optic_kernel"
-    assert len(data_optic["citations"]) > 0
+    assert resp_bask.status_code == 200
+    data_bask = resp_bask.json()
+    for cite in data_bask["citations"]:
+        assert "Vector Knowledge Index v4" not in cite["content"]
+
+    # Query for agentpress
+    resp_agent = client.post("/v1/retrieve", json={
+        "tenant_id": "agentpress",
+        "query": "Vector Knowledge Index v4"
+    })
+    assert resp_agent.status_code == 200
+    data_agent = resp_agent.json()
+    assert data_agent["resolved_tenant"] == "agentpress"
+    assert len(data_agent["citations"]) > 0
 
 def test_pydantic_validation_error():
     # Missing query should fail validation (HTTP 422)
     response = client.post("/v1/retrieve", json={
-        "tenant_id": "lever_core"
+        "tenant_id": "bask_telehealth_core"
     })
     assert response.status_code == 422
 
 def test_tenant_auto_fallback():
-    # If tenant_id is omitted or empty, defaults to lever_core
+    # If tenant_id is omitted or empty, defaults to bask_telehealth_core
     response = client.post("/v1/retrieve", json={
-        "query": "ITAR isolation"
+        "query": "AWS SQS"
     })
     assert response.status_code == 200
     data = response.json()
-    assert data["resolved_tenant"] == "lever_core"
+    assert data["resolved_tenant"] == "bask_telehealth_core"
 
-def test_vague_query_rewrite_retry_and_tenant_isolation():
-    # Send a vague/indirect query that initial scoring (<0.25) will fail, triggering rewrite retry
+def test_vague_query_fails_closed_and_preserves_tenant_isolation():
     response = client.post("/v1/retrieve", json={
-        "tenant_id": "lever_core",
+        "tenant_id": "bask_telehealth_core",
         "query": "vague_indirect_test_query_xyz"
     })
     assert response.status_code == 200
     data = response.json()
-    assert data["resolved_tenant"] == "lever_core"
-    assert data["query_rewritten"] is True
-    assert data["rewritten_query"] is not None
-    assert len(data["citations"]) > 0
-    
-    # Verify strict tenant_id isolation (no cross-tenant leakage)
-    for cite in data["citations"]:
-        assert "optic_kernel" not in cite["content"].lower()
-        assert "aerospace_bids" not in cite["content"].lower()
+    assert data["resolved_tenant"] == "bask_telehealth_core"
+    assert data["query_rewritten"] is False
+    assert data["citations"] == []
+    assert data["audit_trace"]["status"] == "abstained"
+    assert data["confidence_score"] < 0.25
 
-def test_vague_query_rewrite_retry_aerospace_bids():
-    # Send vague query for aerospace_bids to verify query rewrite retry and recovery with tenant isolation
+def test_legacy_tenant_query_rewrite_stays_isolated():
     response = client.post("/v1/retrieve", json={
-        "tenant_id": "aerospace_bids",
+        "tenant_id": "agentpress",
         "query": "completely_obscure_query_999"
     })
     assert response.status_code == 200
     data = response.json()
-    assert data["resolved_tenant"] == "aerospace_bids"
+    assert data["resolved_tenant"] == "agentpress"
     assert data["query_rewritten"] is True
-    assert data["rewritten_query"] is not None
-    assert len(data["citations"]) > 0
-    for cite in data["citations"]:
-        assert "Aryan Blourchian" not in cite["content"]
-        assert "Deterministic Physics" not in cite["content"]
+    assert data["rewritten_query"]
+    assert data["citations"]
+    assert all("Multi-Tenant Telehealth" not in cite["content"] for cite in data["citations"])
+
+def test_unknown_tenant_does_not_fall_back_to_bask_data():
+    response = client.post("/v1/retrieve", json={
+        "tenant_id": "unknown_clinic",
+        "query": "Bask Health telehealth e-prescribing"
+    })
+    assert response.status_code == 200
+    data = response.json()
+    assert data["resolved_tenant"] == "unknown_clinic"
+    assert data["citations"] == []
+    assert data["audit_trace"]["status"] == "abstained"
+
+def test_workflow_queries_return_distinct_citations_and_facts():
+    queries = [
+        "Audit multi-tenant SQL schema isolation & clinical dosage safety gates",
+        "Inspect AWS SQS / EventBridge idempotent e-prescription routing & retry queue",
+        "Benchmark sub-20ms pharmacy formulary & drug-interaction cache lookup",
+        "What is Bask Health and how does its e-prescribing backbone work?",
+    ]
+    results = []
+    for query in queries:
+        response = client.post("/v1/retrieve", json={"query": query})
+        assert response.status_code == 200
+        data = response.json()
+        assert data["resolved_tenant"] == "bask_telehealth_core"
+        assert data["citations"]
+        assert data["confidence_score"] >= 0.25
+        results.append(data)
+
+    citation_ids = [result["citations"][0]["source"] for result in results]
+    assert len(set(citation_ids)) == len(queries)
+    assert "TENANT-SCHEMA" in citation_ids[0]
+    assert "RX-ROUTE" in citation_ids[1]
+    assert "FORMULARY" in citation_ids[2]
+    assert "OVERVIEW" in citation_ids[3]

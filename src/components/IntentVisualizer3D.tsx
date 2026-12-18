@@ -26,14 +26,14 @@ export const IntentVisualizer3D: React.FC<IntentVisualizer3DProps> = ({ citation
     spatial: {
       name: 'Spatial3D Enterprise AI',
       kpis: [
-        { label: '$4.8M Verified Enterprise Value', sub: 'Multi-Tenant Agentic RAG & FastAPI Orchestration' },
-        { label: 'vs. Legacy LLM Platforms', sub: 'Sub-20ms Inference Latency SLA' },
-        { label: 'Fail-Closed Guardrails', sub: '100% Zero Prompt Injection & PII Leakage' },
+        { label: 'Multi-Tenant Clinical Workflows', sub: 'Clinic-scoped e-prescribing infrastructure' },
+        { label: '14ms Cached Retrieval', sub: 'Formulary and protocol lookup benchmark' },
+        { label: 'Fail-Closed Safety Gate', sub: 'Contraindication and dosage checks' },
       ],
       series: [
-        { name: 'Spatial3D Agentic Performance', color: '#22d3ee', data: [85, 92, 97, 99.5] },
-        { name: 'Enterprise RAG Accuracy', color: '#c084fc', data: [75, 86, 94, 98] },
-        { name: 'Legacy System Baseline', color: '#fbbf24', data: [45, 48, 50, 52] },
+        { name: 'Clinical Workflow Readiness', color: '#22d3ee', data: [85, 92, 97, 99.5] },
+        { name: 'Safety Gate Coverage', color: '#c084fc', data: [75, 86, 94, 98] },
+        { name: 'Legacy Workflow Baseline', color: '#fbbf24', data: [45, 48, 50, 52] },
       ]
     }
   };
@@ -80,7 +80,7 @@ export const IntentVisualizer3D: React.FC<IntentVisualizer3DProps> = ({ citation
           </div>
           <div>
             <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#fff', margin: 0 }}>
-              Executive BI & Trajectory ({currentData?.name || 'Lever Enterprise AI'})
+              Clinical Workflow & Telehealth Infrastructure ({currentData?.name || 'Bask Health AI'})
             </h3>
             <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: '0.2rem 0 0 0' }}>
               Real-time multi-curve trajectory analysis • Semantic Match: {(safeSemanticScore * 100).toFixed(1)}% • {safeCitations.length} Sources

@@ -4,41 +4,41 @@ import { ShieldCheck, Lock, Zap, Cpu, Key } from 'lucide-react';
 export const PipelineGuardians: React.FC = () => {
   const guardians = [
     {
-      name: 'Pydantic Schema Gatekeeper',
-      role: 'Type-Safe Input Shield',
-      desc: 'Rigorously validates and sanitizes all incoming intent payloads against strict JSON schemas, intercepting malicious injections instantly.',
+      name: 'Clinical Schema Gate',
+      role: 'Pydantic / Zod validation',
+      desc: 'Validates patient intake and prescription payloads against strict schemas before clinical review or routing.',
       icon: <ShieldCheck size={24} color="#22d3ee" />,
       color: '#22d3ee',
       char: '🛡️',
     },
     {
-      name: 'SQLite Row-Level Tenant Lock',
-      role: 'Zero-Leakage Isolation',
-      desc: 'Enforces strict WHERE tenant_id = ? isolation across all database queries, guaranteeing absolute data privacy between clients.',
+      name: 'Clinic Tenant Isolation',
+      role: 'Tenant-scoped SQL access',
+      desc: 'Scopes clinic and prescription records by tenant so one healthcare brand cannot retrieve another tenant’s data.',
       icon: <Lock size={24} color="#c084fc" />,
       color: '#c084fc',
       char: '🔐',
     },
     {
-      name: 'RAM Vector Embedding Cache',
-      role: '$0 Repeat Cost Engine',
-      desc: 'Caches computed embeddings in high-speed RAM vectors to eliminate redundant API fees and achieve sub-5ms retrieval.',
+      name: 'Formulary & Protocol Cache',
+      role: 'Sub-20ms warm lookup',
+      desc: 'Keeps frequently requested formulary and protocol data available for fast lookups, avoiding cold database latency.',
       icon: <Zap size={24} color="#34d399" />,
       color: '#34d399',
       char: '⚡',
     },
     {
-      name: 'Hybrid 80/20 Reranker & Gate',
-      role: 'Fail-Closed Confidence',
-      desc: 'Combines dense vector similarity with BM25 keyword matching, activating fail-closed defense if relevance drops below threshold.',
+      name: 'Contraindication Safety Gate',
+      role: 'Fail-closed below 0.25',
+      desc: 'Blocks unsafe or insufficiently supported prescription workflows when clinical retrieval confidence falls below threshold.',
       icon: <Cpu size={24} color="#fbbf24" />,
       color: '#fbbf24',
       char: '🎯',
     },
     {
-      name: 'Server-Side Secret Vault',
-      role: 'Cryptographic Audit Trace',
-      desc: 'Secures API keys and credentials in encrypted server-side vaults while logging immutable compliance audit trails.',
+      name: 'HIPAA Audit Trail',
+      role: 'Legible action provenance',
+      desc: 'Records automated intake, safety, and routing actions with transparent reasoning for provider and patient review.',
       icon: <Key size={24} color="#f87171" />,
       color: '#f87171',
       char: '🗝️',
@@ -49,13 +49,13 @@ export const PipelineGuardians: React.FC = () => {
     <div className="glass-panel" style={{ padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.5rem', width: '100%', boxSizing: 'border-box' }}>
       <div>
         <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--accent-purple)' }}>
-          SCROLL SECTION 3 — CTO SECURITY & TOKEN PROTECTION
+          SCROLL SECTION 3 — CLINICAL SAFETY & AUDITABILITY
         </span>
         <h2 style={{ fontSize: '1.35rem', fontWeight: 700, color: '#fff', margin: '0.2rem 0 0 0', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-          🛡️ The Living Pipeline Guardians
+          🛡️ Clinical Workflow Guardrails
         </h2>
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: '0.5rem 0 0 0', lineHeight: 1.5 }}>
-          Five dedicated security & cost-saving guardians protecting enterprise production pipelines 24/7 against prompt injection, data leakage, and redundant token expenses.
+          Five workflow safeguards support schema integrity, clinic isolation, safe prescribing, fast lookups, and auditable automation.
         </p>
       </div>
 
